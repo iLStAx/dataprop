@@ -1,0 +1,27 @@
+<%= form_with(model: uf) do |form| %>
+  <% if uf.errors.any? %>
+    <div style="color: red">
+      <h2><%= pluralize(uf.errors.count, "error") %> prohibited this uf from being saved:</h2>
+
+      <ul>
+        <% uf.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :amount, style: "display: block" %>
+    <%= form.number_field :amount %>
+  </div>
+
+  <div>
+    <%= form.label :date, style: "display: block" %>
+    <%= form.date_field :date %>
+  </div>
+
+  <div>
+    <%= form.submit %>
+  </div>
+<% end %>

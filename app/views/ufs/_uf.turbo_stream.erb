@@ -1,0 +1,14 @@
+<turbo-stream target="current_uf" action="replace">
+  <template>
+    <% if uf.present? %>
+      <div id="current_uf">
+        <p><strong>Amount:</strong> <%= uf.amount %></p>
+        <p><strong>Date:</strong> <%= uf.date %></p>
+      </div>
+    <% else %>
+      <div id="uf-empty">
+        <p>No hay datos disponibles para esta fecha.</p>
+      </div>
+    <% end %>
+  </template>
+</turbo-stream>

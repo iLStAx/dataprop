@@ -1,0 +1,31 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Ufs" %>
+
+<h1>UF hoy</h1>
+<table>
+  <thead>
+    <tr>
+      <th>
+        Fecha
+      </th>
+      <th>
+        Valor
+      </th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><%= @uf.date %></td>
+      <td><%= @uf.amount %></td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- Selector de fecha -->
+<%= form_with url: uf_by_date_ufs_path, method: :post, data: { turbo_frame: "current_uf" }, local: false do |f| %>
+  <%= f.date_field :date, value: Date.today, onchange: "this.form.requestSubmit()" %>
+<% end %>
+
+<!-- Turbo Frame para la tabla -->
+<turbo-frame id="current_uf"></turbo-frame>
