@@ -14,4 +14,4 @@ Things you may want to cover:
 
 * How to run the test suite: rspec spec/
 
-* How to run the server: rails s
+* How to run the server: bin/dev

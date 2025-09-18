@@ -68,3 +68,6 @@ end
 gem 'whenever', require: false
 gem 'rest-client'
 gem 'dotenv-rails'
+gem 'tailwindcss-ruby'
+gem 'tailwindcss-rails'
+gem 'foreman'
