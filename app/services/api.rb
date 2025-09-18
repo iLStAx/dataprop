@@ -8,11 +8,10 @@ class Api
       query_params += "/dias/#{day}" if year.present? && month.present? && day.present?
       url = "https://api.sbif.cl/api-sbifv3/recursos_api/uf#{query_params}?apikey=#{ENV['API_KEY']}&formato=json"
       response = RestClient.get(url)
-      response = JSON.parse(response.body)["UFs"]
-      (year.nil? || day.present?) ? response.first : response
+      JSON.parse(response.body)["UFs"]
     rescue RestClient::Exception => e
       Rails.logger.error "La respuesta de la API falló: #{e.message}"
-      (year.nil? || day.present?) ? nil : []
+      []
     end
   end
 end

@@ -18,10 +18,10 @@ RSpec.describe UfsController, type: :controller do
     let!(:uf) { Uf.create!(date: Date.parse("2025-09-15"), amount: 39485.65) }
 
     it "assigns @uf and renders turbo stream partial" do
-      post :uf_by_date, params: { date: "2025-09-15" }, format: :turbo_stream
+      post :uf_by_date, params: { year: "2025", month: "9" }, format: :turbo_stream
 
       # Comprobar que la variable de instancia está asignada
-      expect(assigns(:filtered_uf)).to eq(uf)
+      expect(assigns(:filtered_ufs)).to eq([uf])
 
       # Comprobar que renderiza el partial correcto
       expect(response).to render_template(partial: "_uf")
@@ -30,7 +30,7 @@ RSpec.describe UfsController, type: :controller do
 
     it "renders message if no UF found" do
       allow(Api).to receive(:date_uf) { {} }
-      post :uf_by_date, params: { date: "2025-09-01" }, format: :turbo_stream
+      post :uf_by_date, params: { year: "2025", month: "1" }, format: :turbo_stream
 
       expect(assigns(:filtered_uf)).to be_nil.or eq(:no_data)
       expect(response.media_type).to eq Mime[:turbo_stream]
