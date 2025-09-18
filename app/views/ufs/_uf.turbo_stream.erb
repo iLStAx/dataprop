@@ -1,9 +1,30 @@
 <turbo-stream target="current_uf" action="replace">
   <template>
-    <% if uf.present? %>
-      <div id="current_uf">
-        <p><strong>Amount:</strong> <%= uf.amount %></p>
-        <p><strong>Date:</strong> <%= uf.date %></p>
+    <% if ufs.present? %>
+      <div id="current_uf" class="overflow-x-auto">
+        <table class="min-w-full border border-gray-300 text-center border-separate" style="border-spacing: 4px;">
+          <thead class="bg-gray-100">
+            <tr>
+              <th colspan="6" class="p-3 text-lg font-bold border border-gray-300 rounded">
+                <%= months.find{|name, number| number == ufs.first.date.month}[9] %>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <% ufs.each_slice(3) do |group| %>
+              <tr class="m-10">
+                <% group.each do |uf| %>
+                  <td class="p-2 font-bold border border-gray-300 rounded bg-white"><%= uf.date.day %></td>
+                  <td class="p-2 border border-gray-300 rounded bg-white"><%= number_with_delimiter(uf.amount, delimiter: ".", separator: ",") %></td>
+                <% end %>
+                <% (3 - group.size).times do %>
+                  <td class="p-2 border border-gray-300 rounded bg-gray-50"></td>
+                  <td class="p-2 border border-gray-300 rounded bg-gray-50"></td>
+                <% end %>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
       </div>
     <% else %>
       <div id="uf-empty">
